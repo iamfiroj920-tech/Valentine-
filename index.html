@@ -1,138 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Ankita 💖</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>Ankita 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: white;
-      text-align: center;
-      overflow: hidden;
-      padding: 20px;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  overflow: hidden;
+}
 
-    h1 {
-      font-size: 40px;
-      margin-bottom: 10px;
-    }
+.slider {
+  display: flex;
+  width: 600%;
+  height: 100vh;
+  transition: transform 0.6s ease;
+}
 
-    p {
-      font-size: 20px;
-      max-width: 340px;
-      line-height: 1.5;
-    }
+.slide {
+  width: 100%;
+  flex-shrink: 0;
+  padding: 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
 
-    .buttons {
-      margin-top: 40px;
-      position: relative;
-      width: 100%;
-      height: 180px;
-      max-width: 360px;
-    }
+h1 {
+  font-size: 38px;
+}
 
-    button {
-      font-size: 22px;
-      padding: 18px 42px;
-      border: none;
-      border-radius: 40px;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
+p {
+  font-size: 20px;
+  max-width: 340px;
+  line-height: 1.5;
+}
 
-    button:hover {
-      transform: scale(1.08);
-    }
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
 
-    .yes {
-      background: #2ecc71;
-      color: white;
-      position: absolute;
-      left: 10px;
-      bottom: 20px;
-    }
+button {
+  margin-top: 30px;
+  font-size: 18px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
 
-    .no {
-      background: #ff4d6d;
-      color: white;
-      position: absolute;
-      right: 10px;
-      bottom: 20px;
-    }
+.next {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}
 
-    .heart {
-      position: absolute;
-      font-size: 18px;
-      animation: floatUp 6s linear infinite;
-      opacity: 0.7;
-    }
+.yes {
+  background: #2ecc71;
+  color: white;
+}
 
-    @keyframes floatUp {
-      from {
-        transform: translateY(0);
-        opacity: 0.7;
-      }
-      to {
-        transform: translateY(-800px);
-        opacity: 0;
-      }
-    }
-  </style>
+.no {
+  background: #ff4d6d;
+  color: white;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  bottom: 0;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 0.7; }
+  to { transform: translateY(-800px); opacity: 0; }
+}
+</style>
 </head>
+
 <body>
 
-  <h1>Ankita 💕</h1>
+<div class="slider" id="slider">
 
-  <p>
-    Shayad yeh thoda filmy ho…<br>
-    par dil se hai 🥺❤️<br><br>
-    Will you be my Valentine? 🌹
-  </p>
-
-  <div class="buttons">
-    <button class="yes" onclick="yesClicked()">YES 💖</button>
-    <button class="no" ontouchstart="runAway()" onmouseover="runAway()">NO 🙈</button>
+  <!-- Slide 1 -->
+  <div class="slide">
+    <h1>Ankita 💕</h1>
+    <p>
+      This isn’t random.<br>
+      This is intentional…<br>
+      because you matter 🌸
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
   </div>
 
-  <script>
-    function yesClicked() {
-      // 👉 PUT YOUR WHATSAPP NUMBER BELOW (with country code, no + sign)
-      window.location.href = "https://wa.me/919205866140?text=Yes%20😊%20I%20opened%20your%20Valentine%20page%20💖";
-    }
+  <!-- Slide 2 -->
+  <div class="slide">
+    <p>
+      You have this rare way of making things lighter…<br>
+      just by being you 😌✨
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+  </div>
 
-    function runAway() {
-      const noBtn = document.querySelector('.no');
-      const maxX = window.innerWidth - noBtn.offsetWidth;
-      const maxY = window.innerHeight - noBtn.offsetHeight;
+  <!-- Slide 3 -->
+  <div class="slide">
+    <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="romantic">
+    <p>
+      Soft smiles, warm vibes,<br>
+      and a heart that deserves good things 💖
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+  </div>
 
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
+  <!-- Slide 4 -->
+  <div class="slide">
+    <p>
+      Date ideas? Easy 😄<br><br>
+      ☕ Coffee & long talks<br>
+      🌆 Evening walks<br>
+      🍦 Ice cream dates<br>
+      🎶 Late-night music & laughs
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+  </div>
 
-      noBtn.style.left = x + 'px';
-      noBtn.style.top = y + 'px';
-    }
+  <!-- Slide 5 -->
+  <div class="slide">
+    <p>
+      Whatever you’re chasing in life…<br>
+      don’t doubt yourself 💫<br><br>
+      You’re doing better than you think 🌷
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+  </div>
 
-    // Floating hearts
-    setInterval(() => {
-      const heart = document.createElement('div');
-      heart.className = 'heart';
-      heart.innerText = '💖';
-      heart.style.left = Math.random() * window.innerWidth + 'px';
-      heart.style.bottom = '0px';
-      document.body.appendChild(heart);
+  <!-- Slide 6 -->
+  <div class="slide">
+    <p>
+      So… one honest question 🥺❤️
+    </p>
 
-      setTimeout(() => heart.remove(), 6000);
-    }, 600);
-  </script>
+    <button class="yes" onclick="yesClicked()">YES 💖</button>
+    <button class="no" id="noBtn" ontouchstart="runAway()" onmouseover="runAway()">NO 🙈</button>
+  </div>
+
+</div>
+
+<script>
+let index = 0;
+
+function nextSlide() {
+  index++;
+  document.getElementById('slider').style.transform =
+    `translateX(-${index * 100}vw)`;
+}
+
+function yesClicked() {
+  window.location.href =
+    "https://wa.me./9205866140?text=Yes%20😊%20That%20was%20really%20sweet%20💖";
+}
+
+function runAway() {
+  const btn = document.getElementById('noBtn');
+  btn.style.left = Math.random() * 80 + "%";
+  btn.style.top = Math.random() * 80 + "%";
+}
+
+// hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 700);
+</script>
 
 </body>
 </html>
